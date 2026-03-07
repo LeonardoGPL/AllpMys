@@ -3,6 +3,7 @@
 ## **Atividade Final**
 
 **Autores:** Leonardo Gomes, Kathleen Caroline Weiss
+
 **Professor:** Fabrício Tonetto Londero
 
 ## 📌 Sobre o Projeto
