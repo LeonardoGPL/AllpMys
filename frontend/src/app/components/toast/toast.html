@@ -1,0 +1,18 @@
+@if (toastService.toast$ | async; as toast) {
+  <div class="toast-container" [ngClass]="toast.tipo">
+    
+    <div class="toast-icone">
+      @if (toast.tipo === 'sucesso') {
+        <span>✅</span>
+      } @else if (toast.tipo === 'erro') {
+        <span>❌</span>
+      }
+    </div>
+    
+    <div class="toast-mensagem">
+      {{ toast.mensagem }}
+    </div>
+
+    <button class="toast-fechar" (click)="toastService.fechar()">&times;</button>
+  </div>
+}

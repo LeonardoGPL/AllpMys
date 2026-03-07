@@ -1,0 +1,59 @@
+/* Atualize a classe filtros-bar para dar mais espaço */
+.filtros-bar {
+  display: flex;
+  gap: 1.5rem; /* Aumenta o espaço entre os campos */
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1.5rem; /* Adiciona respiro interno na caixa */
+  margin-bottom: 3rem; /* Empurra a lista de eventos mais para baixo */
+  background-color: white; /* Garante fundo branco se for um card */
+  border-radius: 10px;
+
+  .input-busca { 
+    flex: 2; 
+    min-width: 250px; 
+    padding: 0.8rem;
+  }
+  
+  select { 
+    flex: 1; 
+    min-width: 150px; 
+    padding: 0.8rem; 
+    border-radius: 6px; 
+    border: 1px solid #ccc;
+    background-color: white; /* Deixa o select mais limpo */
+  }
+
+  /* Afasta um pouco os botões dos inputs */
+  button {
+    margin-left: 0.5rem;
+  }
+}
+.tabs-container {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #ecf0f1;
+  padding-bottom: 1rem;
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #7f8c8d;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s;
+    border-radius: 8px;
+
+    &:hover { background: #f4f6f8; }
+    
+    &.ativo {
+      color: #3498db;
+      background: #eaf2f8;
+      border-bottom: 3px solid #3498db;
+      border-radius: 8px 8px 0 0;
+    }
+  }
+}

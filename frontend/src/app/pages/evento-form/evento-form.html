@@ -1,0 +1,69 @@
+<div class="container">
+  <h2>{{ eventoId ? 'Editar Evento' : 'Novo Evento' }}</h2>
+
+  <div class="form-layout">
+    <form (ngSubmit)="salvarEvento()" #eventoForm="ngForm" class="form-card">
+      <div class="form-group">
+        <label for="titulo">Título do Evento</label>
+        <input id="titulo" name="titulo" [(ngModel)]="evento.titulo" required>
+      </div>
+
+      <div class="form-group">
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" name="descricao" [(ngModel)]="evento.descricao" rows="4" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="data">Data e Hora</label>
+          <input id="data"
+            type="datetime-local" 
+            name="dataHora" 
+            [(ngModel)]="evento.dataHora" 
+            [min]="dataMinima" 
+            required>
+        </div>
+        <div class="form-group">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" name="categoria" [(ngModel)]="evento.categoria" required>
+            <option value="">Selecione...</option>
+            <option value="Tecnologia">Tecnologia</option>
+            <option value="Música">Música</option>
+            <option value="Educação">Educação</option>
+            <option value="Esportes">Esportes</option>
+            <option value="Comedia">Comedia</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="local">Local (ou Link Online)</label>
+          <input id="local" type="text" name="local" [(ngModel)]="evento.local" required>
+        </div>
+        <div class="form-group">
+          <label for="numeroVagas">Número de Vagas</label>
+          <input id="numeroVagas" type="number" name="vagasTotais" [(ngModel)]="evento.vagasTotais" required min="1">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>URL da Imagem de Capa (Thumbnail)</label>
+        <input type="url" name="imagemUrl" [(ngModel)]="evento.imagemUrl" placeholder="https://exemplo.com/imagem.jpg">
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-cancelar" routerLink="/organizador">Cancelar</button>
+        <button type="submit" class="btn-salvar" [disabled]="!eventoForm.valid">Salvar Evento</button>
+      </div>
+    </form>
+
+    <div class="preview-card">
+      <h3>Preview da Capa</h3>
+      <div class="image-preview">
+        <img *ngIf="evento.imagemUrl" [src]="evento.imagemUrl" alt="Capa do Evento">
+        <span *ngIf="!evento.imagemUrl">Cole uma URL ao lado para ver a imagem aqui</span>
+      </div>
+    </div>
+  </div>
+</div>

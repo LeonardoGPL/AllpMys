@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <div class="logo" routerLink="/" style="cursor: pointer;">AllpMys</div>
+  
+  <div class="links" *ngIf="authService.usuario$ | async as usuario; else menuDeslogado">
+    
+    <span style="margin-right: 1rem;">Olá, {{ usuario.nome }}</span>
+
+    <a *ngIf="usuario.perfil === 'Participante'" routerLink="/participante" routerLinkActive="active">Catálogo</a>
+    
+    <a *ngIf="usuario.perfil === 'Organizador'" routerLink="/organizador" routerLinkActive="active">Painel Organizador</a>
+    
+    <button class="btn-cancelar" (click)="sair()" style="margin-left: 1rem;">Sair</button>
+  </div>
+
+  <ng-template #menuDeslogado>
+    <div class="links">
+      <a routerLink="/login" routerLinkActive="active">Entrar</a>
+    </div>
+  </ng-template>
+</nav>

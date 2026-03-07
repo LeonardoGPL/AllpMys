@@ -1,0 +1,125 @@
+/* frontend/src/app/pages/evento-detalhe/evento-detalhe.component.scss */
+
+.container {
+  max-width: 900px; /* Deixa o card centralizado e não estica demais em telas grandes */
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.detalhe-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08); /* Sombra mais elegante */
+
+  /* CORREÇÃO DA IMAGEM */
+  .capa-evento {
+    width: 100%;
+    height: 400px; /* Altura fixa para a imagem não sumir nem quebrar */
+    background-size: cover; /* A imagem cobre todo o espaço sem achatar */
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    
+    .status-badge {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+  }
+
+  .info-evento {
+    padding: 3rem; /* Mais respiro dentro do card */
+
+    h2 {
+      font-size: 2.2rem;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    /* O PEDIDO DA CATEGORIA: Negrito e com espaço */
+    .badge-categoria {
+      display: inline-block; 
+      background-color: #9b59b6;
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: bold; /* Deixa o texto mais forte */
+      margin-bottom: 2rem; /* Separa bem a categoria da descrição */
+      letter-spacing: 0.5px;
+    }
+
+    /* CORREÇÃO DA DESCRIÇÃO QUEBRADA */
+    .descricao {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 2.5rem;
+      /* O segredo: Isso faz o HTML respeitar as quebras de linha (Enter) que vieram do banco! */
+      white-space: pre-wrap; 
+    }
+
+    /* Área cinza charmosa para os dados técnicos */
+    .dados-tecnicos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      background-color: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
+
+      div {
+        strong {
+          display: block;
+          color: #2c3e50;
+          margin-bottom: 0.4rem;
+          font-size: 1.05rem;
+        }
+        p { margin: 0; color: #555; font-size: 1rem; }
+      }
+    }
+  }
+}
+
+/* Área inferior com os botões */
+.acoes-inscricao {
+  text-align: center; /* Centraliza o botão de inscrição */
+  
+  .btn-salvar {
+    background-color: #2ecc71; /* Verde bonito para "Confirmar" */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+
+    &:hover {
+      background-color: #27ae60;
+      transform: translateY(-2px); /* Efeito de pular ao passar o mouse */
+    }
+  }
+
+  .alerta-sucesso {
+    background-color: #e8f8f5;
+    color: #16a085;
+    padding: 1.2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centraliza a mensagem e o botão de cancelar */
+    gap: 1.5rem;
+    border: 1px solid #1abc9c;
+  }
+}

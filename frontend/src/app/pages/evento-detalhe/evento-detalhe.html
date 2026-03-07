@@ -1,0 +1,63 @@
+<div class="container">
+  <button class="btn-cancelar" routerLink="/participante" style="margin-bottom: 1rem;">&larr; Voltar ao Catálogo</button>
+
+  <h3 *ngIf="carregando" style="text-align: center; margin-top: 2rem;">⏳ Carregando evento...</h3>
+  <h3 *ngIf="erroMsg" style="text-align: center; margin-top: 2rem; color: #e74c3c;">❌ {{ erroMsg }}</h3>
+
+  <div class="detalhe-card" *ngIf="evento && !carregando">
+    
+   <div class="capa-evento" [ngStyle]="evento.imagemUrl ? {'background-image': 'url(\'' + evento.imagemUrl + '\')'} : {'background-color': '#bdc3c7'}">
+       <span class="status-badge" [ngClass]="evento.status?.toLowerCase()">Status: {{ evento.status }}</span>
+    </div>
+
+    <div class="info-evento">
+      <h2>{{ evento.titulo }}</h2>
+      <span class="badge-categoria">{{ evento.categoria }}</span>
+      
+      <p class="descricao">{{ evento.descricao }}</p>
+      
+      <div class="dados-tecnicos form-row" style="margin-top: 2rem;">
+        <div>
+          <strong>📅 Data e Hora:</strong>
+          <p>{{ evento.dataHora | date:'dd/MM/yyyy HH:mm' }}</p>
+        </div>
+        <div>
+          <strong>📍 Local:</strong>
+          <p>{{ evento.local }}</p>
+        </div>
+        <div>
+          <strong>👥 Vagas Preenchidas:</strong>
+          <p>{{ evento.inscritos?.length || 0 }} de {{ evento.vagasTotais }}</p>
+        </div>
+      </div>
+
+      <div class="acoes-inscricao" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee;">
+        
+        <div *ngIf="estaInscrito" class="alerta-sucesso">
+          ✅ Você está inscrito neste evento!
+          <button class="btn-delete" (click)="cancelarInscricao()" style="margin-left: 1rem;">Cancelar Inscrição</button>
+        </div>
+
+        <div *ngIf="!estaInscrito">
+          
+          <button 
+            *ngIf="!vagasEsgotadas && evento.status !== 'Finalizado'" 
+            class="btn-salvar" 
+            style="font-size: 1.2rem; padding: 1rem 2rem;"
+            (click)="inscrever()">
+            Confirmar Inscrição
+          </button>
+          
+          <p *ngIf="vagasEsgotadas" style="color: #e74c3c; font-weight: bold; font-size: 1.2rem;">
+            ❌ Vagas Esgotadas para este evento.
+          </p>
+
+          <p *ngIf="evento.status === 'Finalizado'" style="color: #7f8c8d; font-weight: bold; font-size: 1.2rem;">
+            🔒 Inscrições encerradas. O evento já ocorreu.
+          </p>
+
+        </div>
+      </div>
+      </div>
+  </div>
+</div>

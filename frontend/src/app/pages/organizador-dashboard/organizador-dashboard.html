@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="header-dashboard">
+    <h2>Meus Eventos (Organizador)</h2>
+    <button class="btn-primary" routerLink="/organizador/novo-evento">+ Criar Novo Evento</button>
+  </div>
+
+  <div class="event-grid">
+    <div class="event-card" *ngFor="let evento of meusEventos">
+      
+      <div class="card-img" [ngStyle]="{'background-image': 'url(' + (evento.imagemUrl || 'https://via.placeholder.com/300x150?text=Sem+Capa') + ')'}">
+        <span class="status-badge" [ngClass]="evento.status?.toLowerCase()">{{ evento.status }}</span>
+      </div>
+
+      <div class="card-content">
+        <h3>{{ evento.titulo }}</h3>
+        <p class="data-local">📅 {{ evento.dataHora | date:'dd/MM/yyyy HH:mm' }} | 📍 {{ evento.local }}</p>
+        <p class="inscritos">Inscritos: {{ evento.inscritos?.length || 0 }} / {{ evento.vagasTotais }}</p>
+        
+        <div class="card-actions">
+          <button class="btn-edit" [routerLink]="['/organizador/editar-evento', evento._id]">Editar</button>
+          <button class="btn-delete" (click)="excluir(evento._id)">Excluir</button>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="meusEventos.length === 0" class="empty-state">
+      <p>Você ainda não possui eventos criados.</p>
+    </div>
+  </div>
+</div>

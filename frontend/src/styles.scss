@@ -1,0 +1,186 @@
+/* You can add global styles to this file, and also import other style files */
+/* frontend/src/styles.scss */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+/* Procure a classe .container no seu styles.scss e deixe-a assim: */
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  padding-bottom: 5rem; /* ISSO AQUI: Garante que NENHUM conteúdo encoste no footer */
+}
+
+/* E vamos garantir que a área principal realmente empurre o footer */
+.conteudo-principal {
+  flex: 1;
+  display: flex;
+  flex-direction: column; 
+}
+
+/* Botões Globais */
+button, .btn-primary, .btn-salvar, .btn-cancelar, .btn-edit, .btn-delete {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary, .btn-salvar { background-color: #3498db; color: white; }
+.btn-primary:hover, .btn-salvar:hover:not(:disabled) { background-color: #2980b9; }
+.btn-salvar:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+.btn-cancelar { background-color: #ecf0f1; color: #333; }
+.btn-cancelar:hover { background-color: #bdc3c7; }
+.btn-edit { background-color: #f39c12; color: white; }
+.btn-delete { background-color: #e74c3c; color: white; }
+
+/* Dashboard e Cards */
+.header-dashboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.event-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+  
+  &:hover { transform: translateY(-5px); }
+  
+  .card-img {
+    height: 160px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    .status-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: white;
+      text-transform: uppercase;
+      
+      &.futuro { background-color: #2ecc71; }
+      &.ocorrendo { background-color: #f1c40f; color: #333; }
+      &.finalizado { background-color: #95a5a6; }
+    }
+  }
+
+  .card-content {
+    padding: 1.2rem;
+    h3 { margin-bottom: 0.5rem; color: #2c3e50; }
+    p { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 0.5rem; }
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+  }
+}
+
+/* Formulário e Layout */
+.form-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.form-card, .preview-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+  label { display: block; margin-bottom: 0.4rem; font-weight: 500; }
+  input, select, textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    &:focus { outline: none; border-color: #3498db; }
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.image-preview {
+  margin-top: 1rem;
+  width: 100%;
+  height: 200px;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #999;
+  overflow: hidden;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  .form-card { width: 100%; max-width: 400px; }
+}
+/* frontend/src/styles.scss */
+
+/* Forçar o ícone de calendário do HTML5 a aparecer e ficar clicável */
+input[type="datetime-local"] {
+  position: relative;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  display: block;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  /* Muda a cor do ícone se desejar (opcional) */
+  filter: invert(0.5); 
+}

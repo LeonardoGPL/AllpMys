@@ -1,0 +1,101 @@
+.home-container {
+  width: 100%;
+}
+
+.carrossel {
+  position: relative;
+  width: 100%;
+  height: 70vh; /* Ocupa 70% da altura da tela */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .imagem-carrossel {
+  position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+    /* Configuração inicial (Invisível e com leve zoom) */
+    opacity: 0; 
+    transform: scale(1.05); 
+    
+    /* O transition faz a mágica acontecer suavemente ao longo de 1 segundo */
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out; 
+
+    /* Quando a imagem recebe a classe .active do Angular, ela aparece! */
+    &.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Película escura */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+  }
+
+  .conteudo-hero {
+    max-width: 800px;
+    padding: 2rem;
+
+    h1 { font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+    p { font-size: 1.5rem; margin-bottom: 2rem; }
+
+    .btn-explorar {
+      background-color: #e67e22; /* Cor de destaque (laranja) */
+      color: white;
+      font-size: 1.3rem;
+      padding: 1rem 3rem;
+      border: none;
+      border-radius: 50px; /* Botão arredondado */
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      
+      &:hover {
+        background-color: #d35400;
+        transform: scale(1.05); /* Efeito de crescer ao passar o mouse */
+      }
+    }
+  }
+}
+
+
+.secao-beneficios {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: -3rem; /* Sobe um pouco os cards para cima da imagem */
+  position: relative;
+  z-index: 10;
+  padding-bottom: 4rem;
+
+  .card-beneficio {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    text-align: center;
+    flex: 1;
+
+    h3 { color: #2c3e50; margin-bottom: 1rem; font-size: 1.2rem; }
+    p { color: #7f8c8d; line-height: 1.5; }
+  }
+}
+
+/* Animação para quando a imagem trocar */
+@keyframes fadeIn {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}

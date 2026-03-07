@@ -1,0 +1,62 @@
+<div class="container">
+  
+  <div class="tabs-container">
+    <button class="tab-btn" [class.ativo]="abaAtiva === 'explorar'" (click)="mudarAba('explorar')">
+      🌍 Explorar Eventos
+    </button>
+    <button class="tab-btn" [class.ativo]="abaAtiva === 'inscricoes'" (click)="mudarAba('inscricoes')">
+      🎟️ Minhas Inscrições
+    </button>
+  </div>
+
+  <div class="filtros-bar form-card" *ngIf="abaAtiva === 'explorar'">
+    <input type="text" [(ngModel)]="filtroTexto" placeholder="Busque por eventos..." (keyup.enter)="buscarEventos()" class="input-busca">
+    <label for="filtroCat">Filtro da Categoria:</label>
+    <select id="filtroCat" [(ngModel)]="filtroCategoria" (change)="buscarEventos()">
+      <option value="">Todas as Categorias</option>
+      <option value="Tecnologia">Tecnologia</option>
+      <option value="Música">Música</option>
+      <option value="Educação">Educação</option>
+      <option value="Culinária">Culinária</option>
+      <option value="Esportes">Esportes</option>
+      <option value="Comedia">Comedia</option>
+    </select>
+    <label for="ordemData">Ordem da Data:</label>
+    <select id="ordemData" [(ngModel)]="ordemData" (change)="buscarEventos()">
+      <option value="asc">Mais próximos</option>
+      <option value="desc">Mais distantes</option>
+    </select>
+
+    <button class="btn-primary" (click)="buscarEventos()">Buscar</button>
+    <button class="btn-cancelar" (click)="limparFiltros()">Limpar</button>
+  </div>
+
+  <h2 style="margin-top: 1rem;">{{ abaAtiva === 'explorar' ? 'Eventos Disponíveis' : 'Eventos que vou participar' }}</h2>
+
+  <div class="event-grid" style="margin-top: 1.5rem;">
+    
+    <div class="event-card" *ngFor="let evento of eventosExibidos">
+      <div class="card-img" [ngStyle]="evento.imagemUrl ? {'background-image': 'url(' + evento.imagemUrl + ')'} : {'background-color': '#bdc3c7'}">
+      </div>
+
+      <div class="card-content">
+        <h3>{{ evento.titulo }}</h3>
+        <span class="badge-categoria">{{ evento.categoria }}</span>
+        <p class="data-local" style="margin-top: 0.5rem;">📅 {{ evento.dataHora | date:'dd/MM/yyyy HH:mm' }}</p>
+        <p class="inscritos">Vagas: {{ evento.inscritos?.length || 0 }} / {{ evento.vagasTotais }}</p>
+        
+        <div class="card-actions">
+          <button class="btn-primary" style="width: 100%;" [routerLink]="['/participante/evento', evento._id]">
+            Ver Detalhes e Inscrever-se
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="eventosExibidos.length === 0" class="empty-state" style="text-align: center; margin-top: 2rem; color: #7f8c8d;">
+      <p *ngIf="abaAtiva === 'explorar'">Nenhum evento encontrado com esses filtros.</p>
+      <p *ngIf="abaAtiva === 'inscricoes'">Você ainda não se inscreveu em nenhum evento.</p>
+    </div>
+
+  </div>
+</div>
