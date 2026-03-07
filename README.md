@@ -2,7 +2,7 @@
 
 ## **Atividade Final**
 
-**Autores:** Leonardo Gomes, Kathleen Caroline Weiss
+**Autores:** Kathleen Caroline Weiss, Leonardo Gomes
 
 **Professor:** Fabrício Tonetto Londero
 
